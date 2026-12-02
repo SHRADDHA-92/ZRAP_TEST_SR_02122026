@@ -1,0 +1,37 @@
+//unmanaged implementation in class zbp_i_complaint unique;
+//strict ( 2 );
+//
+//define behavior for ZI_COMPLAINT //alias <alias_name>
+////late numbering
+//lock master
+//authorization master ( instance )
+////etag master <field_name>
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//  field ( readonly ) ComplaintUuid;
+//}
+
+
+unmanaged implementation in class zbp_i_complaint unique;
+strict ( 2 );
+
+define behavior for ZI_COMPLAINT alias Complaint
+lock master
+authorization master ( global )
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  field ( readonly : update ) ComplaintNo;
+  field ( readonly ) Status, StatusText, StatusCriticality,
+  Resolution, CreatedBy, CreatedAt, ResolvedAt, LastChangedAt;
+  field ( mandatory : create ) CustomerName, Product, Description, Priority;
+
+  action ( features : instance ) startWork result [1] $self;
+  action ( features : instance ) resolve parameter ZA_CMP_RESOLVE result [1] $self;
+  action ( features : instance ) close result [1] $self;
+  action ( features : instance ) reopen result [1] $self;
+}

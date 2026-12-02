@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for ZSD_COMPLAINT'
+define service ZSD_COMPLAINT {
+  expose ZC_COMPLAINT as Complaint;
+}

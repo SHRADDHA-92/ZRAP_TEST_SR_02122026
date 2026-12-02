@@ -1,0 +1,215 @@
+//@Metadata.layer: layer
+//annotate entity ZC_PR_HDR
+//    with 
+//{
+//    element_name;
+//    
+//}
+
+
+
+//@Metadata.layer: #CUSTOMER
+//@UI.headerInfo: {
+//  typeName: 'Purchase Request', typeNamePlural: 'Purchase Requests',
+//  title: { type: #STANDARD, value: 'PrId' } }
+//annotate entity ZC_PR_HDR with
+//{
+//  @UI.facet: [
+//    { id: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+//      label: 'General', position: 10 },
+//    { id: 'Items', purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+//      label: 'Items', position: 20, targetElement: '_Item' } ]
+//
+//  @UI.lineItem: [{ position: 10 }]
+//   @UI.identification: [{ position: 5 }]                                                                
+//  PrId;
+//
+//  @UI.lineItem: [{ position: 20 }]
+//  @UI.identification: [{ position: 10 }]
+//  @UI.selectionField: [{ position: 10 }]
+//  Description;
+//
+//  @UI.lineItem: [{ position: 30 }]
+//  @UI.identification: [{ position: 20 }]
+//  @UI.selectionField: [{ position: 20 }]
+//  Department;
+//
+//  @UI.lineItem: [
+//    { position: 40 },
+//    { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve' },
+//    { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject' } ]
+//  @UI.identification: [
+//    { position: 30 },
+//    { type: #FOR_ACTION, dataAction: 'submit',  label: 'Submit',  position: 10 },
+//    { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve', position: 20 },
+//    { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject',  position: 30 } ]
+//  @UI.selectionField: [{ position: 30 }]
+//  Status;
+//
+//  @UI.lineItem: [{ position: 50 }]
+//  @UI.identification: [{ position: 40 }]
+//  TotalAmount;
+//
+//  @UI.identification: [{ position: 50 }]
+//  CurrencyCode;
+//}
+
+
+
+
+
+//@Metadata.layer: #CUSTOMER
+//@UI.headerInfo: {
+//  typeName: 'Purchase Request',
+//  typeNamePlural: 'Purchase Requests',
+//  title: { type: #STANDARD, value: 'PrId' },
+//  description: { type: #STANDARD, value: 'Description' } }
+//@UI.presentationVariant: [{
+//  sortOrder: [{ by: 'PrId', direction: #DESC }],
+//  visualizations: [{ type: #AS_LINEITEM }] }]
+//annotate entity ZC_PR_HDR with
+//{
+//  @UI.facet: [
+//    { id: 'General',  purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+//      label: 'General', position: 10 },
+//    { id: 'Approval', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+//      label: 'Approval', position: 20, targetQualifier: 'Approval' },
+//    { id: 'Items',    purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+//      label: 'Items', position: 30, targetElement: '_Item' } ]
+//
+//  @UI.lineItem: [{ position: 10 }]
+//  @UI.identification: [{ position: 10 }]
+//  PrId;
+//
+//  @UI.lineItem: [{ position: 20 }]
+//  @UI.identification: [{ position: 20 }]
+//  @UI.selectionField: [{ position: 10 }]
+//  Description;
+//
+//  @UI.lineItem: [{ position: 30 }]
+//  @UI.identification: [{ position: 30 }]
+//  @UI.selectionField: [{ position: 20 }]
+//  Department;
+//
+//  @UI.lineItem: [{ position: 40 }]
+//  @UI.selectionField: [{ position: 30 }]
+//  CreatedBy;
+//
+//  @UI.selectionField: [{ position: 40 }]
+//  Status;
+//
+//  @UI.hidden: true
+//  StatusCriticality;
+//
+//  @UI.lineItem: [
+//    { position: 50, criticality: 'StatusCriticality' },
+//    { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve' },
+//    { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject' },
+//    { type: #FOR_ACTION, dataAction: 'submit',  label: 'Submit' } ]
+//  @UI.identification: [
+//    { position: 40, criticality: 'StatusCriticality' },
+//    { type: #FOR_ACTION, dataAction: 'submit', label: 'Submit', position: 10 } ]
+//  StatusText;
+//
+//  @UI.lineItem: [{ position: 60 }]
+//  @UI.identification: [{ position: 50 }]
+//  TotalAmount;
+//
+//  @UI.identification: [{ position: 60 }]
+//  CurrencyCode;
+//
+//  @UI.fieldGroup: [{ qualifier: 'Approval', position: 10 }]
+//  RequiredApprover;
+//  @UI.fieldGroup: [{ qualifier: 'Approval', position: 20 }]
+//  SubmittedBy;
+//  @UI.fieldGroup: [{ qualifier: 'Approval', position: 30 }]
+//  SubmittedAt;
+//  @UI.fieldGroup: [{ qualifier: 'Approval', position: 40 }]
+//  ApprovedBy;
+//  @UI.fieldGroup: [{ qualifier: 'Approval', position: 50 }]
+//  ApprovedAt;
+//  @UI.fieldGroup: [{ qualifier: 'Approval', position: 60 }]
+//  RejectReason;
+//}
+
+
+
+
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: {
+  typeName: 'Purchase Request',
+  typeNamePlural: 'Purchase Requests',
+  title: { type: #STANDARD, value: 'PrId' },
+  description: { type: #STANDARD, value: 'Description' } }
+@UI.presentationVariant: [{
+  sortOrder: [{ by: 'PrId', direction: #DESC }],
+  visualizations: [{ type: #AS_LINEITEM }] }]
+annotate entity ZC_PR_HDR with
+{
+  @UI.facet: [
+    { id: 'General',  purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'General', position: 10 },
+    { id: 'Approval', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      label: 'Approval', position: 20, targetQualifier: 'Approval' },
+    { id: 'Items',    purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+      label: 'Items', position: 30, targetElement: '_Item' } ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  PrId;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  @UI.selectionField: [{ position: 10 }]
+  Description;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  @UI.selectionField: [{ position: 20 }]
+  Department;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.selectionField: [{ position: 30 }]
+  CreatedBy;
+
+  @UI.selectionField: [{ position: 40 }]
+  Status;
+
+  @UI.hidden: true
+  StatusCriticality;
+
+  @UI.lineItem: [
+    { position: 50, criticality: 'StatusCriticality' },
+    { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve' },
+    { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject' },
+    { type: #FOR_ACTION, dataAction: 'submit',  label: 'Submit' } ]
+  @UI.identification: [
+    { position: 40, criticality: 'StatusCriticality' },
+    { type: #FOR_ACTION, dataAction: 'submit', label: 'Submit', position: 10 } ]
+  StatusText;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 50 }]
+  TotalAmount;
+
+  @UI.identification: [{ position: 60 }]
+  CurrencyCode;
+
+  @UI.fieldGroup: [{ qualifier: 'Approval', position: 10 }]
+  RequiredApprover;
+
+  @UI.fieldGroup: [{ qualifier: 'Approval', position: 20 }]
+  SubmittedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'Approval', position: 30 }]
+  SubmittedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'Approval', position: 40 }]
+  ApprovedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'Approval', position: 50 }]
+  ApprovedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'Approval', position: 60 }]
+  RejectReason;
+}

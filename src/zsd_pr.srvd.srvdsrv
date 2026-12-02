@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Defination for ZSD_PR'
+define service ZSD_PR {
+  expose ZC_PR_HDR     as PurchaseReq;
+  expose ZC_PR_ITM     as PurchaseReqItem;
+  expose ZI_PR_DEPT_VH;
+  expose ZI_PR_CURR_VH;
+  expose ZI_PR_UOM_VH;
+}

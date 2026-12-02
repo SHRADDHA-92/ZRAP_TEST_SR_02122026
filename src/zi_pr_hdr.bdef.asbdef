@@ -1,0 +1,121 @@
+//managed implementation in class zbp_i_pr_hdr unique;
+//strict ( 2 );
+//
+//define behavior for ZI_PR_HDR //alias <alias_name>
+//persistent table zpr_hdr
+//lock master
+//authorization master ( instance )
+////etag master <field_name>
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//  field ( readonly ) PrUuid;
+//  association _Item { create; }
+//}
+//
+//define behavior for ZI_PR_ITM //alias <alias_name>
+//persistent table zpr_itm
+//lock dependent by _Header
+//authorization dependent by _Header
+////etag master <field_name>
+//{
+//  update;
+//  delete;
+//  field ( readonly ) ItemUuid;
+//  association _Header;
+//}
+
+
+
+managed implementation in class zbp_i_pr_hdr unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_PR_HDR alias PurchaseReq
+persistent table zpr_hdr
+draft table zpr_hdr_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  association _Item { create; with draft; }
+
+  field ( numbering : managed, readonly ) PrUuid;
+  field ( readonly ) PrId, Status, TotalAmount, RequiredApprover,
+  SubmittedBy, SubmittedAt, ApprovedBy, ApprovedAt, RejectReason,
+  StatusText, StatusCriticality;
+  field ( mandatory ) Description, Department, CurrencyCode;
+
+  determination setInitialStatus on modify { create; }
+  determination setPrId on save { create; }
+  determination recalcApprover on save { field TotalAmount; }
+  validation validateDepartment on save { create; field Department; }
+
+  action ( features : instance ) submit result [1] $self;
+  action ( features : instance ) approve result [1] $self;
+  action ( features : instance ) reject parameter ZA_PR_REJECT result [1] $self;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation validateDepartment; }
+
+  mapping for zpr_hdr
+    {
+      PrUuid             = pr_uuid;
+      PrId               = pr_id;
+      Description        = description;
+      Department         = department;
+      Status             = status;
+      TotalAmount        = total_amount;
+      CurrencyCode       = currency_code;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+define behavior for ZI_PR_ITM alias PurchaseReqItem
+persistent table zpr_itm
+draft table zpr_itm_d
+lock dependent by _Header
+etag dependent by _Header
+authorization dependent by _Header
+{
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) ItemUuid;
+  field ( readonly ) PrUuid, ItemAmount;
+  field ( mandatory ) MaterialDesc, Quantity, Unit, UnitPrice, CurrencyCode;
+
+  association _Header { with draft; }
+
+  determination calculateItemAmount on modify { create; field Quantity, UnitPrice; }
+  determination calculateTotal on modify { create; field ItemAmount; }
+
+  side effects
+  {
+    field Quantity affects field _Header.TotalAmount;
+    field UnitPrice affects field _Header.TotalAmount;
+  }
+
+  mapping for zpr_itm
+    {
+      ItemUuid     = item_uuid;
+      PrUuid       = pr_uuid;
+      MaterialDesc = material_desc;
+      Quantity     = quantity;
+      Unit         = unit;
+      UnitPrice    = unit_price;
+      ItemAmount   = item_amount;
+      CurrencyCode = currency_code;
+    }
+}
